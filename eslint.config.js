@@ -1,45 +1,17 @@
-// @ts-check
-const ionic = require('@ionic/eslint-config/recommended');
-const angular = require('angular-eslint');
-const { defineConfig } = require('eslint/config');
+import ionic from '@ionic/eslint-config/recommended.js';
+import { defineConfig } from 'eslint/config';
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
+import globals from 'globals';
 
-module.exports = defineConfig([
-  {
-    ignores: ['www/**', 'dist/**', 'coverage/**', '.angular/**', 'android/**', 'ios/**'],
-  },
+export default defineConfig([
+  { ignores: ['dist/**', 'android/**', 'ios/**', 'playwright-report/**', 'test-results/**', 'blob-report/**'] },
   ionic,
   {
-    files: ['**/*.ts'],
-    extends: [angular.configs.tsRecommended],
-    processor: angular.processInlineTemplates,
-    rules: {
-      '@angular-eslint/directive-selector': [
-        'error',
-        {
-          type: 'attribute',
-          prefix: 'app',
-          style: 'camelCase',
-        },
-      ],
-      '@angular-eslint/component-selector': [
-        'error',
-        {
-          type: 'element',
-          prefix: 'app',
-          style: 'kebab-case',
-        },
-      ],
-      '@angular-eslint/component-class-suffix': [
-        'error',
-        {
-          suffixes: ['Page', 'Component'],
-        },
-      ],
+    files: ['**/*.{ts,tsx}'],
+    extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
+    languageOptions: {
+      globals: globals.browser,
     },
-  },
-  {
-    files: ['**/*.html'],
-    extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
-    rules: {},
   },
 ]);
