@@ -6,11 +6,9 @@ export const routes: Routes = [
     loadChildren: () => import('./tabs/tabs.routes').then((m) => m.routes),
   },
   {
+    // Old address for Tab 4, kept so existing links still work.
     path: 'tab4',
-    loadComponent: () => import('./src/app/tab4/tab4.page').then((m) => m.Tab4Page),
-  },
-  {
-    path: 'tab4',
-    loadComponent: () => import('./tab4/tab4.page').then((m) => m.Tab4Page),
+    redirectTo: '/tabs/tab4',
+    pathMatch: 'full',
   },
 ];
