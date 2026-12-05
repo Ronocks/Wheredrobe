@@ -1,0 +1,93 @@
+
+ion-content {
+  --background: #f7f5ef;
+}
+
+ion-toolbar {
+  --background: #172b4d;
+  --color: #ffffff;
+}
+
+.welcome-section {
+  text-align: center;
+  padding: 22px 10px;
+
+  h2 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #172b4d;
+  }
+
+  p {
+    color: #666666;
+    font-size: 15px;
+  }
+}
+
+.section-title {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 22px 5px 16px;
+  color: #172b4d;
+  line-height: 1.5;
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+ion-card {
+  margin: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e8e5dc;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+ion-card-header {
+  padding: 13px;
+}
+
+ion-card-content {
+  padding: 0 13px 15px;
+  color: #555555;
+}
+
+ion-card-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #172b4d;
+}
+
+ion-card-subtitle {
+  color: #8a795d;
+  font-weight: 600;
+}
+
+.price {
+  color: #26734d;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 14px 0;
+}
+
+ion-button {
+  --background: #172b4d;
+  --background-hover: #263f66;
+  --color: #ffffff;
+  --border-radius: 9px;
+  font-weight: 700;
+}
+
+@media (max-width: 380px) {
+  .product-list {
+    grid-template-columns: 1fr;
+  }
+}
+ion-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}

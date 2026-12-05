@@ -1,15 +1,44 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title> Tab 3 </ion-title>
+    <ion-title>Shopping Suggestions</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <div class="welcome-section">
+    <h2>Hi, Beautiful People! 👋</h2>
+    <p>Discover clothes that match your wardrobe.</p>
+  </div>
+
+  <h2 class="section-title">
+    If you have money on your account you can try this
+  </h2>
+
+  <div class="product-list">
+
+    <ion-card *ngFor="let product of products">
+
+      <ion-img
+        [src]="product.image"
+        [alt]="product.name">
+      </ion-img>
+
+      <ion-card-header>
+        <ion-card-subtitle>{{ product.category }}</ion-card-subtitle>
+        <ion-card-title>{{ product.name }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p>{{ product.description }}</p>
+        <p><strong>Colour:</strong> {{ product.colour }}</p>
+        <h2 class="price">€{{ product.price }}</h2>
+        <ion-button expand="block">Shop Now</ion-button>
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
 </ion-content>
