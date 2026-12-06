@@ -1,13 +1,113 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title>tab4</ion-title>
+    <ion-title>Clothing Donation</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">tab4</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+
+  <div class="welcome-section">
+    <h2>Share Your Style ❤️</h2>
+    <p>Give your clothes a second life. Help someone who needs them.</p>
+  </div>
+
+  <div class="donation-banner">
+    <h2>Donate Clothes</h2>
+    <p>Your unused clothes can make someone happy.</p>
+    <ion-button expand="block">
+      Donate Now
+    </ion-button>
+  </div>
+
+  <h2 class="section-title">Donation Categories</h2>
+
+  <div class="category-list">
+    <div class="category-card">
+      <h3>👕 Shirts</h3>
+      <p>Donate shirts and tops.</p>
+    </div>
+
+    <div class="category-card">
+      <h3>👖 Trousers</h3>
+      <p>Share jeans and trousers.</p>
+    </div>
+
+    <div class="category-card">
+      <h3>🧥 Jackets</h3>
+      <p>Donate jackets and coats.</p>
+    </div>
+
+    <div class="category-card">
+      <h3>👗 Dresses</h3>
+      <p>Give dresses a new life.</p>
+    </div>
+  </div>
+
+  <div class="donation-form">
+
+  <h2>Donate Your Clothes</h2>
+  <p>Fill in your clothing details.</p>
+
+  <label>Upload Clothing Photo</label>
+  <input type="file" accept="image/*" (change)="onImageSelected($event)">
+
+  <img *ngIf="imagePreview"
+       [src]="imagePreview"
+       style="width: 100%; max-width: 250px; margin-top: 10px;">
+
+  <label>Clothing Name</label>
+  <input type="text" [(ngModel)]="clothingName" placeholder="Example: Blue Shirt">
+
+  <label>Category</label>
+  <select [(ngModel)]="category">
+    <option value="">Select category</option>
+    <option>Shirts</option>
+    <option>Trousers</option>
+    <option>Jackets</option>
+    <option>Dresses</option>
+    <option>Other</option>
+  </select>
+
+  <label>Clothing Condition</label>
+  <select [(ngModel)]="condition">
+    <option value="">Select condition</option>
+    <option>New</option>
+    <option>Like New</option>
+    <option>Good</option>
+    <option>Used</option>
+  </select>
+
+  <label>Description</label>
+  <textarea [(ngModel)]="description" placeholder="Describe your clothing..."></textarea>
+
+  <ion-button expand="block" (click)="submitDonation()">
+    Submit Donation
+  </ion-button>
+
+</div>
+
+<h2 class="section-title">My Donations</h2>
+
+<div *ngIf="donations.length === 0">
+  <p style="color: #777; text-align: center;">
+    No donations submitted yet.
+  </p>
+</div>
+
+<div class="donation-card" *ngFor="let item of donations">
+
+  <img *ngIf="item.image" [src]="item.image">
+
+  <h3>{{ item.name }}</h3>
+
+  <p><strong>Category:</strong> {{ item.category }}</p>
+
+  <p><strong>Condition:</strong> {{ item.condition }}</p>
+
+  <p>{{ item.description }}</p>
+
+</div>
+
+
 </ion-content>
