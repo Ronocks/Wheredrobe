@@ -20,6 +20,7 @@ import { useNavigate } from 'react-router-dom';
 import './Home.css';
 import { getProfile } from '../utils/profileStorage';
 import { getSettings } from '../utils/settingsStorage';
+import { getItems, getOutfitIds } from '../utils/wardrobeStorage';
 import { useIonViewWillEnter } from '@ionic/react';
 
 
@@ -37,13 +38,25 @@ const quotes = [
   "Style is imagination, not accumulation."
 ];
 
+// Clothes = items in the wardrobe; saved fits = items currently in the outfit plan.
+const getWardrobeStats = () => {
+  const items = getItems();
+  const itemIds = new Set(items.map((item) => item.id));
+  return {
+    clothes: items.length,
+    savedFits: getOutfitIds().filter((id) => itemIds.has(id)).length,
+  };
+};
+
 const Home = () => {
   const navigate = useNavigate();
   const [profile, setProfile] = useState(getProfile);
   const [settings, setSettings] = useState(getSettings);
+  const [wardrobeStats, setWardrobeStats] = useState(getWardrobeStats);
   useIonViewWillEnter(() => {
   setProfile(getProfile());
   setSettings(getSettings());
+  setWardrobeStats(getWardrobeStats());
 });
   const [quoteIndex, setQuoteIndex] = useState(0);
   const touchStart = useRef(0);
@@ -129,13 +142,13 @@ useEffect(() => {
             <div className="stats-grid">
               <div className="stat-card">
                 <IonIcon icon={shirtOutline} aria-hidden="true" />
-                <strong>0</strong>
+                <strong>{wardrobeStats.clothes}</strong>
                 <span>Clothes</span>
               </div>
 
               <div className="stat-card">
                 <IonIcon icon={heartOutline} aria-hidden="true" />
-                <strong>0</strong>
+                <strong>{wardrobeStats.savedFits}</strong>
                 <span>Saved fits</span>
               </div>
 
