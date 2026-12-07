@@ -1,0 +1,147 @@
+.clothing-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  background: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(49, 87, 68, 0.06);
+  transition: border-color 0.2s ease;
+}
+
+.clothing-card.in-outfit {
+  border-color: #52765a;
+}
+
+.clothing-photo-wrap {
+  position: relative;
+}
+
+.clothing-card .photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #f0f4ed;
+}
+
+.outfit-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #315744;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.clothing-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 12px 12px 14px;
+}
+
+.clothing-body h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #243c30;
+  overflow-wrap: anywhere;
+}
+
+.clothing-meta {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #65766a;
+}
+
+.clothing-details {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #65766a;
+}
+
+.clothing-card .swatch {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid #c9d6c6;
+}
+
+.clothing-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.outfit-toggle {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid #315744;
+  border-radius: 10px;
+  background: #315744;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.outfit-toggle.remove {
+  background: transparent;
+  color: #315744;
+}
+
+.outfit-toggle ion-icon {
+  font-size: 16px;
+}
+
+.delete-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: #fce8e8;
+  color: #a13d3d;
+  cursor: pointer;
+}
+
+.delete-button ion-icon {
+  font-size: 18px;
+}
+
+.outfit-toggle:active,
+.delete-button:active {
+  transform: scale(0.97);
+}
+
+.outfit-toggle:focus-visible,
+.delete-button:focus-visible {
+  outline: 2px solid #315744;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clothing-card {
+    transition: none;
+  }
+}

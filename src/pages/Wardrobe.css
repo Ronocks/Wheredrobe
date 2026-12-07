@@ -1,0 +1,280 @@
+.wardrobe-toolbar {
+  --background: #faf8f3;
+  --color: #315744;
+  --border-width: 0;
+}
+
+.wardrobe-toolbar ion-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.wardrobe-content {
+  --background: #faf8f3;
+  --color: #243c30;
+}
+
+.wardrobe-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px 20px 96px;
+}
+
+/* View switcher (Wardrobe / Outfit plan) */
+
+.wardrobe-segment-toolbar {
+  --background: #faf8f3;
+  --border-width: 0;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --padding-bottom: 8px;
+}
+
+.wardrobe-segment {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 4px;
+  background: #e4ebdd;
+  border-radius: 14px;
+}
+
+.wardrobe-segment ion-segment-button {
+  --background: transparent;
+  --background-checked: #ffffff;
+  --color: #65766a;
+  --color-checked: #315744;
+  --indicator-color: transparent;
+  --indicator-box-shadow: none;
+  --border-radius: 10px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.wardrobe-segment ion-segment-button.segment-button-checked {
+  box-shadow: 0 2px 8px rgba(49, 87, 68, 0.1);
+}
+
+.wardrobe-segment ion-badge {
+  --background: #315744;
+  --color: #ffffff;
+  margin-left: 6px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+
+/* Search and filter */
+
+.wardrobe-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.wardrobe-search {
+  flex: 1 1 240px;
+  padding: 0;
+  --background: #ffffff;
+  --color: #243c30;
+  --icon-color: #52765a;
+  --clear-button-color: #65766a;
+  --placeholder-color: #8a998e;
+  --placeholder-opacity: 1;
+  --border-radius: 14px;
+  --box-shadow: 0 3px 12px rgba(49, 87, 68, 0.06);
+}
+
+.wardrobe-type-filter {
+  flex: 0 0 auto;
+  --background: #ffffff;
+  --color: #243c30;
+  --border-radius: 14px;
+  --min-height: 44px;
+  --padding-start: 14px;
+  --inner-padding-end: 10px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(49, 87, 68, 0.06);
+}
+
+.wardrobe-type-filter ion-select {
+  --placeholder-color: #8a998e;
+  color: #315744;
+  font-weight: 600;
+}
+
+.wardrobe-result-count {
+  margin: 8px 2px 16px;
+  font-size: 13px;
+  color: #65766a;
+}
+
+/* Section headings */
+
+.wardrobe-heading {
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #243c30;
+}
+
+.outfit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.outfit-header .wardrobe-heading {
+  margin: 0;
+}
+
+.clear-outfit-button {
+  padding: 8px 14px;
+  border: 1px solid #a13d3d;
+  border-radius: 10px;
+  background: transparent;
+  color: #a13d3d;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Card grid */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+/* Empty states */
+
+.wardrobe-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 20px;
+  margin-top: 8px;
+  background: #dce8d8;
+  border-radius: 20px;
+}
+
+.wardrobe-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.wardrobe-empty-icon ion-icon {
+  font-size: 40px;
+  color: #315744;
+}
+
+.wardrobe-empty h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #243c30;
+}
+
+.wardrobe-empty p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #65766a;
+}
+
+.wardrobe-empty.small {
+  padding: 20px;
+  background: #f0f4ed;
+}
+
+.wardrobe-empty.small p {
+  margin: 0;
+}
+
+/* Buttons that match Account's buttons */
+
+.wardrobe-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #315744;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wardrobe-primary-button:active {
+  background: #243c30;
+}
+
+.wardrobe-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid #315744;
+  border-radius: 10px;
+  background: transparent;
+  color: #315744;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wardrobe-primary-button ion-icon,
+.wardrobe-outline-button ion-icon {
+  font-size: 18px;
+}
+
+/* Floating add button */
+
+.wardrobe-fab {
+  --background: #315744;
+  --background-activated: #243c30;
+  --background-hover: #243c30;
+  --color: #ffffff;
+  --box-shadow: 0 6px 18px rgba(49, 87, 68, 0.3);
+}
+
+/* Focus */
+
+.wardrobe-primary-button:focus-visible,
+.wardrobe-outline-button:focus-visible,
+.clear-outfit-button:focus-visible {
+  outline: 2px solid #315744;
+  outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+  .wardrobe-container {
+    padding: 12px 14px 96px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

@@ -1,0 +1,13 @@
+/* For information on how to create your own theme, please refer to:
+http://ionicframework.com/docs/theming/ */
+/* WhereDrobe bottom navigation */
+
+ion-tab-bar {
+  --background: #faf8f3;
+  --border: 1px solid #dce8d8;
+}
+
+ion-tab-button {
+  --color: #65766a;
+  --color-selected: #315744;
+}

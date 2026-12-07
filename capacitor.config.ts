@@ -2,8 +2,8 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'io.ionic.starter',
-  appName: 'Wheredrobe',
-  webDir: 'www',
+  appName: 'WheredrobeReact',
+  webDir: 'dist'
 };
 
 export default config;

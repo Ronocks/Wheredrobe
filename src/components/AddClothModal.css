@@ -1,0 +1,209 @@
+/* Header matches the Account modals */
+
+.add-cloth-toolbar {
+  --background: #faf8f3;
+  --color: #315744;
+  --border-width: 0;
+}
+
+.add-cloth-toolbar ion-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.add-cloth-toolbar ion-button {
+  --color: #315744;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.add-cloth {
+  --background: #faf8f3;
+  --color: #243c30;
+}
+
+.add-cloth form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Photo picker card */
+
+.add-cloth .photo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  margin-bottom: 16px;
+  background: #dce8d8;
+  border-radius: 20px;
+}
+
+.add-cloth .field-label {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #315744;
+}
+
+.add-cloth .photo-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  border: 2px dashed #a9bca5;
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.add-cloth .photo-preview.has-error {
+  border-color: #a13d3d;
+}
+
+.add-cloth .photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.add-cloth .placeholder {
+  padding: 0 12px;
+  font-size: 13px;
+  text-align: center;
+  color: #65766a;
+}
+
+.add-cloth .photo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid #315744;
+  border-radius: 10px;
+  background: transparent;
+  color: #315744;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-cloth .photo-button ion-icon {
+  font-size: 18px;
+}
+
+.add-cloth .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Fields: white card like Account's menu */
+
+.add-cloth-list {
+  padding: 0;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(49, 87, 68, 0.06);
+}
+
+.add-cloth-list ion-item {
+  --background: #ffffff;
+  --color: #243c30;
+  --border-color: #edf0eb;
+  --highlight-color-focused: #52765a;
+  --highlight-color-valid: #52765a;
+}
+
+.add-cloth-list ion-input,
+.add-cloth-list ion-select {
+  --placeholder-color: #8a998e;
+  --placeholder-opacity: 1;
+  --highlight-color-focused: #52765a;
+  color: #243c30;
+}
+
+.add-cloth .colour-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 0;
+}
+
+.add-cloth .colour-row .field-label {
+  align-self: center;
+}
+
+.add-cloth input[type='color'] {
+  width: 48px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #c9d6c6;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+/* Validation messages */
+
+.add-cloth .error {
+  margin: 6px 16px 10px;
+  font-size: 12px;
+  color: #a13d3d;
+}
+
+.add-cloth .photo-section .error {
+  margin: 0;
+}
+
+.add-cloth .api-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.add-cloth .summary {
+  margin: 16px 0 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fce8e8;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Save button matches Account's "Save Changes" */
+
+.add-cloth .save-button {
+  width: 100%;
+  padding: 15px;
+  margin: 20px 0 8px;
+  border: none;
+  border-radius: 12px;
+  background: #315744;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-cloth .save-button:active {
+  background: #243c30;
+}
+
+.add-cloth .photo-button:focus-visible,
+.add-cloth .save-button:focus-visible {
+  outline: 2px solid #315744;
+  outline-offset: 3px;
+}
