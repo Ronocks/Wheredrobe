@@ -1,0 +1,275 @@
+
+.home-toolbar {
+  --background: #faf8f3;
+  --color: #315744;
+  --border-width: 0;
+}
+
+.home-toolbar ion-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.home-content {
+  --background: #faf8f3;
+  --color: #243c30;
+}
+
+.home-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+}
+
+/* Welcome section */
+
+.home-welcome {
+  margin-bottom: 24px;
+}
+
+.home-welcome h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #243c30;
+}
+
+.home-welcome p {
+  margin: 0;
+  font-size: 15px;
+  color: #65766a;
+}
+
+/* Fashion quote carousel */
+
+.quote-card {
+  background: #dce8d8;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 28px;
+  touch-action: pan-y;
+}
+
+.quote-symbol {
+  display: block;
+  height: 36px;
+  font-family: Georgia, serif;
+  font-size: 64px;
+  line-height: 1;
+  color: #52765a;
+}
+
+.fashion-quote {
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.5;
+  color: #315744;
+  animation: quoteFade 0.6s ease-in-out;
+}
+
+@keyframes quoteFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quote-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.quote-dot {
+  position: relative;
+  width: 22px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.quote-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a9bca5;
+  transform: translate(-50%, -50%);
+}
+
+.quote-dot.active::after {
+  background: #315744;
+}
+
+/* Section headings */
+
+.home-statistics h2,
+.home-actions h2 {
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #243c30;
+}
+
+/* Wardrobe statistics */
+
+.home-statistics {
+  margin-bottom: 28px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 8px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(49, 87, 68, 0.06);
+}
+
+.stat-card ion-icon {
+  font-size: 27px;
+  color: #52765a;
+}
+
+.stat-card strong {
+  font-size: 26px;
+  font-weight: 700;
+  color: #315744;
+}
+
+.stat-card span {
+  font-size: 12px;
+  color: #65766a;
+  text-align: center;
+}
+
+/* Quick action cards */
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  gap: 12px;
+  padding: 16px;
+  border: none;
+  border-radius: 20px;
+  text-align: center;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.wardrobe-action {
+  background: #e4ebdd;
+}
+
+.shopping-action {
+  background: #f2e6d6;
+}
+
+.action-card ion-icon {
+  font-size: 40px;
+  color: #315744;
+}
+
+.action-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #243c30;
+}
+
+.action-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #65766a;
+}
+
+.action-card:active {
+  transform: scale(0.97);
+}
+
+.action-card:focus-visible,
+.quote-dot:focus-visible {
+  outline: 2px solid #315744;
+  outline-offset: 3px;
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 360px) {
+  .home-container {
+    padding: 20px 14px;
+  }
+
+  .home-welcome h1 {
+    font-size: 24px;
+  }
+
+  .fashion-quote {
+    font-size: 18px;
+    min-height: 108px;
+  }
+
+  .stats-grid,
+  .actions-grid {
+    gap: 10px;
+  }
+
+  .action-card {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .action-card h3 {
+    font-size: 15px;
+  }
+
+  .action-card ion-icon {
+    font-size: 32px;
+  }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .fashion-quote {
+    animation: none;
+  }
+
+  .action-card {
+    transition: none;
+  }
+}
