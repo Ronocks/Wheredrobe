@@ -23,7 +23,6 @@ import {
 import { addIcons } from 'ionicons';
 import { add, shirtOutline } from 'ionicons/icons';
 
-import { LogoComponent } from '../logo/logo.component';
 import { AddItemModalComponent } from '../wardrobe/addcloth/addcloth.component';
 import { ClothCard } from '../wardrobe/clothcard/clothcard.component';
 import type { ClothItem, ClothingType } from '../wardrobe/clothitem.model';
@@ -59,7 +58,6 @@ type TypeFilter = ClothingType | 'All';
     IonFab,
     IonFabButton,
     ClothCard,
-    LogoComponent,
   ],
 })
 export class Tab2Page {
