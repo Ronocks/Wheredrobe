@@ -21,6 +21,7 @@ import {
 } from '@ionic/react';
 
 import { useState } from 'react';
+import { getDonations, saveDonations } from '../utils/donationStorage';
 import './ShopDonate.css';
 
 const ShopDonate = () => {
@@ -35,13 +36,7 @@ const ShopDonate = () => {
     image: '',
   });
 
-  const [donations, setDonations] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('wheredrobe-donations') || '[]');
-    } catch {
-      return [];
-    }
-  });
+  const [donations, setDonations] = useState(getDonations);
 
   const products = [
     { id: 1, name: 'White Shirt', category: 'Shirts', description: 'A simple everyday shirt.' },
@@ -78,8 +73,15 @@ const ShopDonate = () => {
       ...donations,
     ];
 
+    if (!saveDonations(updated)) {
+      presentToast({
+        message: "Couldn't save the donation. Try a smaller image.",
+        duration: 2500,
+        color: 'danger',
+      });
+      return;
+    }
     setDonations(updated);
-    localStorage.setItem('wheredrobe-donations', JSON.stringify(updated));
 
     setDonation({
       name: '',
