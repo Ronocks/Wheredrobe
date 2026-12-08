@@ -141,3 +141,25 @@
     grid-template-columns: 1fr;
   }
 }
+.shop-category-card {
+  background: #ffffff;
+  border: 1px solid #e4ebdd;
+  border-radius: 16px;
+  padding: 24px 12px;
+  min-height: 110px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(36, 60, 48, 0.08);
+}
+
+.shop-category-card h3 {
+  color: #315744;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.shop-category-card span {
+  color: #68786b;
+  font-size: 12px;
+}

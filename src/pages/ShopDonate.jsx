@@ -1,3 +1,4 @@
+
 import {
   IonContent,
   IonHeader,
@@ -43,11 +44,52 @@ const ShopDonate = () => {
     }
   });
 
-  const products = [
-    { id: 1, name: 'White Shirt', category: 'Shirts', description: 'A simple everyday shirt.' },
-    { id: 2, name: 'Blue Jeans', category: 'Trousers', description: 'Comfortable casual jeans.' },
-    { id: 3, name: 'Black Jacket', category: 'Jackets', description: 'A stylish jacket for everyday wear.' },
+  const categories = [
+    {
+      id: 1,
+      name: "Men's Shirts",
+      url: "https://eur.shein.com/pdsearch/Shirts%20For%20Men/?ici=s1`SuggestionSearch`Shirts%20For%20Men`_fb`d0`PageSearchResult&pre_search_content=Dress&s_t_id=ff563ad97d9718f4&search_source=2&search_type=all&source=association&src_identifier=st%3D4%60sc%3DShirts%20For%20Men%60sr%3D0%60ps%3D2&src_identifier_pre_search=%22on%3DCATEGORY_RECOMMEND_COMPONENT%60cn%3DCATEGORY_RECOMMEND_COMPONENT_1%60hz%3D-%60jc%3Dreal_2026%60ps%3D2_1_4%22&src_module=search&src_tab_page_id=page_search1796755512016",
+    },
+    {
+      id: 2,
+      name: "Women's Shirts",
+      url: "https://eur.shein.com/pdsearch/Shirts%20For%20Woman/?ici=s1`SuggestionSearch`Shirts%20For%20Woman`_fb`d0`PageSearchResult&pre_search_content=Shirts%20For%20Men&s_t_id=ff3312183a8e547a&search_source=2&search_type=all&source=association&src_identifier=st%3D4%60sc%3DShirts%20For%20Woman%60sr%3D0%60ps%3D1&src_identifier_pre_search=%22on%3DCATEGORY_RECOMMEND_COMPONENT%60cn%3DCATEGORY_RECOMMEND_COMPONENT_1%60hz%3D-%60jc%3Dreal_2026%60ps%3D2_1_4%22&src_module=search&src_tab_page_id=page_search1796755522748",
+    },
+    {
+      id: 3,
+      name: "Women's Pants",
+      url: "https://www.debenhams.ie/search?text=pants",
+    },
+    {
+      id: 4,
+      name: "Men's Trousers",
+      url: "https://eur.shein.com/pdsearch/Trousers%20Men/?ici=s1%60SuggestionSearch%60Trousers%20Men%60_fb%60d0%60PageOthers&s_t_id=ff389520a77b10b5&search_source=2&search_type=all&source=insideFilter&src_identifier=st%3D4%60sc%3DTrousers%20Men%60sr%3D0%60ps%3D3&src_identifier_pre_search=%22%22&src_module=search&src_tab_page_id=page_home1796755869020&child_cat_id=2026&sourceStatus=1&page=1&force_suggest=1",
+    },
+    {
+      id: 5,
+      name: "Men's Jackets",
+      url: "https://eur.shein.com/pdsearch/Jacket%20For%20Men/?ici=s1`SuggestionSearch`Jacket%20For%20Men`_fb`d0`PageSearchResult&pre_search_content=Trousers%20Men&s_t_id=ff0a437ab6d1131d&search_source=2&search_type=all&source=association&src_identifier=st%3D4%60sc%3DJacket%20For%20Men%60sr%3D0%60ps%3D3&src_identifier_pre_search=%22%22&src_module=search&src_tab_page_id=page_search1796755934464",
+    },
+    {
+      id: 6,
+      name: "Women's Jackets",
+      url: "https://eur.shein.com/pdsearch/Jacket%20For%20Woman/?ici=s1`SuggestionSearch`Jacket%20For%20Woman`_fb`d0`PageSearchResult&pre_search_content=Jacket%20For%20Men&s_t_id=ff6e89800c70480b&search_source=2&search_type=all&source=association&src_identifier=st%3D4%60sc%3DJacket%20For%20Woman%60sr%3D0%60ps%3D3&src_identifier_pre_search=%22%22&src_module=search&src_tab_page_id=page_search1796755995765",
+    },
+    {
+      id: 7,
+      name: "Ladies' Items",
+      url: "https://www.cocoboutique.ie/?srsltid=AY6E961vYEaDJ1rovO84tbVpJz5VgRiCxiWtVJRDeHwxgdiXd2eXSL2l",
+    },
+    {
+      id: 8,
+      name: "Dresses",
+      url: "https://www.debenhams.ie/categories/womens-dresses?hproundels6_dresses",
+    },
   ];
+
+  const openShopping = (url) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   const handleChange = (field, value) => {
     setDonation({ ...donation, [field]: value });
@@ -73,10 +115,7 @@ const ShopDonate = () => {
       return;
     }
 
-    const updated = [
-      { ...donation, id: Date.now() },
-      ...donations,
-    ];
+    const updated = [{ ...donation, id: Date.now() }, ...donations];
 
     setDonations(updated);
     localStorage.setItem('wheredrobe-donations', JSON.stringify(updated));
@@ -123,33 +162,21 @@ const ShopDonate = () => {
       <IonContent fullscreen className="shop-content">
         <main className="shop-container">
           {view === 'shopping' ? (
-            <>
-              <h2 className="shop-heading">Discover Fashion</h2>
-              <p className="shop-description">
-                Explore clothing ideas and find your next favourite item.
-              </p>
-
-              <div className="shop-grid">
-                {products.map((product) => (
-                  <IonCard className="shop-card" key={product.id}>
-                    <IonCardHeader>
-                      <IonCardTitle>{product.name}</IonCardTitle>
-                    </IonCardHeader>
-
-                    <IonCardContent>
-                      <p>{product.category}</p>
-                      <p>{product.description}</p>
-                    </IonCardContent>
-                  </IonCard>
-                ))}
-              </div>
-            </>
+            <div className="shop-grid">
+              {categories.map((category) => (
+                <button
+                  type="button"
+                  className="shop-category-card"
+                  key={category.id}
+                  onClick={() => openShopping(category.url)}
+                >
+                  <h3>{category.name}</h3>
+                </button>
+              ))}
+            </div>
           ) : (
             <>
               <h2 className="shop-heading">Donate Your Clothes</h2>
-              <p className="shop-description">
-                Give your unwanted clothes a second life.
-              </p>
 
               <section className="donation-form">
                 <IonItem lines="none">
@@ -171,6 +198,7 @@ const ShopDonate = () => {
                     onIonChange={(e) => handleChange('category', e.detail.value)}
                   >
                     <IonSelectOption value="Shirts">Shirts</IonSelectOption>
+                    <IonSelectOption value="Pants">Pants</IonSelectOption>
                     <IonSelectOption value="Trousers">Trousers</IonSelectOption>
                     <IonSelectOption value="Jackets">Jackets</IonSelectOption>
                     <IonSelectOption value="Dresses">Dresses</IonSelectOption>
@@ -236,10 +264,12 @@ const ShopDonate = () => {
                       <IonCardHeader>
                         <IonCardTitle>{item.name}</IonCardTitle>
                       </IonCardHeader>
+
                       <IonCardContent>
                         <p>Category: {item.category}</p>
                         <p>Condition: {item.condition}</p>
                         <p>{item.description}</p>
+
                         {item.image && (
                           <img src={item.image} alt={item.name} />
                         )}
