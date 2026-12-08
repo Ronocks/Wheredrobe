@@ -21,6 +21,7 @@ import './Home.css';
 import { getProfile } from '../utils/profileStorage';
 import { getSettings } from '../utils/settingsStorage';
 import { getItems, getOutfitIds } from '../utils/wardrobeStorage';
+import { getDonations } from '../utils/donationStorage';
 import { useIonViewWillEnter } from '@ionic/react';
 
 
@@ -38,13 +39,15 @@ const quotes = [
   "Style is imagination, not accumulation."
 ];
 
-// Clothes = items in the wardrobe; saved fits = items currently in the outfit plan.
+// Clothes = items in the wardrobe; saved fits = items currently in the outfit plan;
+// donated = donations submitted on the Shop & Donate page.
 const getWardrobeStats = () => {
   const items = getItems();
   const itemIds = new Set(items.map((item) => item.id));
   return {
     clothes: items.length,
     savedFits: getOutfitIds().filter((id) => itemIds.has(id)).length,
+    donated: getDonations().length,
   };
 };
 
@@ -154,7 +157,7 @@ useEffect(() => {
 
               <div className="stat-card">
                 <IonIcon icon={giftOutline} aria-hidden="true" />
-                <strong>0</strong>
+                <strong>{wardrobeStats.donated}</strong>
                 <span>Donated</span>
               </div>
             </div>
