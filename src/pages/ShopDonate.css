@@ -1,0 +1,143 @@
+
+.shop-toolbar,
+.shop-segment-toolbar {
+  --background: #faf8f3;
+  --color: #315744;
+}
+
+.shop-content {
+  --background: #faf8f3;
+  --color: #243c30;
+}
+
+.shop-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px 20px 96px;
+}
+
+.shop-segment {
+  background: #e4ebdd;
+  border-radius: 14px;
+  padding: 4px;
+}
+
+.shop-segment ion-segment-button {
+  --color: #315744;
+  --color-checked: #315744;
+  --background-checked: #ffffff;
+  --indicator-color: #ffffff;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.shop-heading {
+  color: #243c30;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 12px 0 8px;
+}
+
+.shop-description {
+  color: #68786b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.shop-card {
+  margin: 0;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(36, 60, 48, 0.08);
+}
+
+.shop-card ion-card-title {
+  color: #315744;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.shop-card ion-card-content {
+  color: #68786b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.donation-form {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 18px;
+  box-shadow: 0 3px 12px rgba(36, 60, 48, 0.08);
+}
+
+.donation-form ion-item {
+  --background: #ffffff;
+  --color: #243c30;
+  --border-color: #e4ebdd;
+  margin-bottom: 10px;
+}
+
+.donation-form ion-input,
+.donation-form ion-select,
+.donation-form ion-textarea {
+  --color: #243c30;
+  --placeholder-color: #89968b;
+}
+
+.donation-image {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 4px;
+  color: #315744;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.donation-image input {
+  max-width: 100%;
+  color: #68786b;
+  font-size: 13px;
+}
+
+.donation-image img,
+.donation-list img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.shop-primary-button {
+  --background: #315744;
+  --background-hover: #243c30;
+  --color: #ffffff;
+  --border-radius: 12px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.donation-list {
+  margin-top: 28px;
+}
+
+.donation-list .shop-card {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 380px) {
+  .shop-container {
+    padding: 12px 14px 90px;
+  }
+
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}
