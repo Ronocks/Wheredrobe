@@ -31,6 +31,10 @@ import {
   saveItems,
   saveOutfitIds,
 } from '../utils/wardrobeStorage';
+import {
+  getFavouriteFits,
+  saveFavouriteFits,
+} from '../utils/favouriteFitsStorage';
 import '../theme/wardrobeTheme.css';
 import './Wardrobe.css';
 
@@ -47,15 +51,17 @@ const Wardrobe = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('All');
   const [addOpen, setAddOpen] = useState(false);
+  const [favouriteFits, setFavouriteFits] = useState(getFavouriteFits);
 
   const [presentToast] = useIonToast();
   const [presentAlert] = useIonAlert();
 
   // Pick up changes made elsewhere (e.g. another tab) when the page is shown again.
   useIonViewWillEnter(() => {
-    setItems(getItems());
-    setOutfitIds(getOutfitIds());
-  });
+  setItems(getItems());
+  setOutfitIds(getOutfitIds());
+  setFavouriteFits(getFavouriteFits());
+});
 
   const showToast = (message, color = 'dark') =>
     presentToast({ message, duration: 2000, color, position: 'top', cssClass: OVERLAY_CLASS });
@@ -79,6 +85,77 @@ const Wardrobe = () => {
   }, [items, searchTerm, typeFilter]);
 
   const isInOutfit = (id) => outfitIds.includes(id);
+  const handleSaveFavouriteFit = () => {
+  if (outfitItems.length === 0) {
+    showToast('Add clothing items to your outfit first.', 'warning');
+    return;
+  }
+
+  presentAlert({
+    cssClass: OVERLAY_CLASS,
+    header: 'Save Outfit',
+    message: 'Give your outfit a name.',
+    inputs: [
+      {
+        name: 'outfitName',
+        type: 'text',
+        placeholder: 'e.g. Weekend Casual',
+        attributes: {
+          maxlength: 60,
+        },
+      },
+    ],
+    buttons: [
+      {
+        text: 'Cancel',
+        role: 'cancel',
+      },
+      {
+        text: 'Save',
+        handler: (data) => {
+          const name = (data.outfitName || '').trim();
+
+          if (!name) {
+            showToast('Please enter an outfit name.', 'warning');
+            return false;
+          }
+const currentItemIds = outfitItems
+  .map((item) => item.id)
+  .sort();
+
+const isDuplicate = getFavouriteFits().some((fit) => {
+  const savedItemIds = [...fit.itemIds].sort();
+
+  return (
+    JSON.stringify(savedItemIds) ===
+    JSON.stringify(currentItemIds)
+  );
+});
+
+if (isDuplicate) {
+  showToast('This outfit is already saved.', 'warning');
+  return false;
+}
+          const newFit = {
+            id: crypto.randomUUID(),
+            name,
+            itemIds: outfitItems.map((item) => item.id),
+          };
+
+          const updatedFits = [newFit, ...favouriteFits];
+
+          if (saveFavouriteFits(updatedFits)) {
+            setFavouriteFits(updatedFits);
+            showToast('Outfit saved to My Favourite Fits!', 'success');
+          } else {
+            showToast("Couldn't save your outfit.", 'danger');
+            return false;
+          }
+        },
+      },
+    ],
+  });
+};
 
   const updateOutfit = (ids) => {
     setOutfitIds(ids);
@@ -225,9 +302,24 @@ const Wardrobe = () => {
           <h2 className="wardrobe-heading">
             Your outfit ({outfitItems.length} {outfitItems.length === 1 ? 'item' : 'items'})
           </h2>
-          <button type="button" className="clear-outfit-button" onClick={confirmClearOutfit}>
-            Clear outfit
-          </button>
+          <div className="outfit-action-buttons">
+  <button
+    type="button"
+    className="save-outfit-button"
+    onClick={handleSaveFavouriteFit}
+  >
+    <IonIcon icon={heartOutline} aria-hidden="true" />
+    Save Outfit
+  </button>
+
+  <button
+    type="button"
+    className="clear-outfit-button"
+    onClick={confirmClearOutfit}
+  >
+    Clear outfit
+  </button>
+</div>
         </div>
         <div className="card-grid">
           {outfitItems.map((item) => (

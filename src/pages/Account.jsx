@@ -1,4 +1,3 @@
-
 import {
   IonPage,
   IonHeader,
@@ -28,6 +27,14 @@ import {
 import { useState } from 'react';
 import { getProfile, saveProfile } from '../utils/profileStorage';
 import { getSettings, saveSettings } from '../utils/settingsStorage';
+import { getDonations } from '../utils/donationStorage';
+import {
+  getFavouriteFits,
+  saveFavouriteFits,
+} from '../utils/favouriteFitsStorage';
+
+import { getItems } from '../utils/wardrobeStorage';
+import { getWishlist, saveWishlist } from '../utils/wishlistStorage';
 import './Account.css';
 
 const Account = () => {
@@ -37,12 +44,61 @@ const Account = () => {
   const [profileError, setProfileError] = useState('');
   const [settings, setSettings] = useState(getSettings);
   const [settingsError, setSettingsError] = useState('');
+  const [donations, setDonations] = useState(getDonations);
+  const [favouriteFits, setFavouriteFits] = useState(getFavouriteFits);
+  const [wardrobeItems, setWardrobeItems] = useState(getItems);
+  const [favouriteFitsError, setFavouriteFitsError] = useState('');
+  const [wishlist, setWishlist] = useState(getWishlist);
+  const [wishlistError, setWishlistError] = useState('');
 
+const removeFavouriteFit = (id) => {
+  const updatedFits = getFavouriteFits().filter(
+    (fit) => fit.id !== id
+  );
+
+  if (saveFavouriteFits(updatedFits)) {
+    setFavouriteFits(updatedFits);
+    setFavouriteFitsError('');
+  } else {
+    setFavouriteFitsError(
+      'Unable to remove the saved outfit. Please try again.'
+    );
+  }
+};
+const removeWishlistItem = (id) => {
+  const updatedWishlist = getWishlist().filter(
+    (item) => item.id !== id
+  );
+
+  if (saveWishlist(updatedWishlist)) {
+    setWishlist(updatedWishlist);
+    setWishlistError('');
+  } else {
+    setWishlistError(
+      'Unable to remove the wishlist item. Please try again.'
+    );
+  }
+};
   const renderTile = (title, description, icon) => (
     <button
       type="button"
       className="account-tile"
-      onClick={() => setActiveSection(title)}
+      onClick={() => {
+  if (title === 'My Donations') {
+    setDonations(getDonations());
+  }
+
+  if (title === 'My Favourite Fits') {
+    setFavouriteFits(getFavouriteFits());
+    setWardrobeItems(getItems());
+  }
+  if (title === 'My Wishlist') {
+  setWishlist(getWishlist());
+  setWishlistError('');
+}
+
+  setActiveSection(title);
+}}
     >
       <IonIcon
         icon={icon}
@@ -159,10 +215,14 @@ const Account = () => {
       </IonContent>
 
       <IonModal
-  className={activeSection === 'About WhereDrobe' ? 'about-modal' : ''}
-  isOpen={activeSection !== null}
-  onDidDismiss={() => setActiveSection(null)}
->
+        className={
+          activeSection === 'About WhereDrobe'
+            ? 'about-modal'
+            : ''
+        }
+        isOpen={activeSection !== null}
+        onDidDismiss={() => setActiveSection(null)}
+      >
         <IonHeader>
           <IonToolbar className="account-toolbar">
             <IonTitle>{activeSection}</IonTitle>
@@ -340,153 +400,399 @@ const Account = () => {
               </button>
 
             </form>
-          
-) : activeSection === 'Settings' ? (
-  <div className="settings-container">
 
-    <section className="settings-section">
-      <h2>Display Preferences</h2>
+          ) : activeSection === 'Settings' ? (
 
-      <div className="settings-card">
-        <IonIcon
-          icon={refreshOutline}
-          className="settings-icon"
-          aria-hidden="true"
-        />
+            <div className="settings-container">
 
-        <div className="settings-text">
-          <h3>Auto-rotate quotes</h3>
-          <p>Automatically change fashion quotes on Home.</p>
-        </div>
+              <section className="settings-section">
+                <h2>Display Preferences</h2>
 
-        <IonToggle
-          className="settings-toggle"
-          aria-label="Auto-rotate quotes"
-          checked={settings.autoRotateQuotes}
-          onIonChange={(event) => {
-            const updatedSettings = {
-              ...settings,
-              autoRotateQuotes: event.detail.checked
-            };
+                <div className="settings-card">
+                  <IonIcon
+                    icon={refreshOutline}
+                    className="settings-icon"
+                    aria-hidden="true"
+                  />
 
-            try {
-              saveSettings(updatedSettings);
-              setSettings(updatedSettings);
-              setSettingsError('');
-            } catch {
-              setSettingsError(
-                'Unable to save settings. Please try again.'
-              );
-            }
-          }}
-        />
-      </div>
+                  <div className="settings-text">
+                    <h3>Auto-rotate quotes</h3>
+                    <p>
+                      Automatically change fashion quotes on Home.
+                    </p>
+                  </div>
 
-      {settingsError && (
-        <p className="profile-error" role="alert">
-          {settingsError}
+                  <IonToggle
+                    className="settings-toggle"
+                    aria-label="Auto-rotate quotes"
+                    checked={settings.autoRotateQuotes}
+                    onIonChange={(event) => {
+                      const updatedSettings = {
+                        ...settings,
+                        autoRotateQuotes: event.detail.checked
+                      };
+
+                      try {
+                        saveSettings(updatedSettings);
+                        setSettings(updatedSettings);
+                        setSettingsError('');
+                      } catch {
+                        setSettingsError(
+                          'Unable to save settings. Please try again.'
+                        );
+                      }
+                    }}
+                  />
+                </div>
+
+                {settingsError && (
+                  <p className="profile-error" role="alert">
+                    {settingsError}
+                  </p>
+                )}
+              </section>
+
+              <section className="settings-section">
+                <h2>Data & Privacy</h2>
+
+                <div className="settings-card">
+                  <IonIcon
+                    icon={shieldCheckmarkOutline}
+                    className="settings-icon"
+                    aria-hidden="true"
+                  />
+
+                  <div className="settings-text">
+                    <h3>Your privacy</h3>
+                    <p>
+                      Your profile information is stored locally
+                      on your device. No account registration
+                      is required.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+            </div>
+
+          ) : activeSection === 'About WhereDrobe' ? (
+
+            <div className="about-container">
+
+              <section className="about-brand">
+                <IonIcon
+                  icon={shirtOutline}
+                  className="about-brand-icon"
+                  aria-hidden="true"
+                />
+
+                <h1>WhereDrobe</h1>
+                <p>Dress smart...Rethink fashion!!</p>
+              </section>
+
+              <p className="about-description">
+                WhereDrobe helps you rediscover your wardrobe,
+                explore fresh outfit combinations, make thoughtful
+                shopping decisions and give clothes you no longer
+                wear a second life.
+              </p>
+
+              <section className="about-values">
+                <h2>What We Believe In</h2>
+
+                <div className="about-value-card">
+                  <IonIcon
+                    icon={shirtOutline}
+                    className="about-value-icon"
+                    aria-hidden="true"
+                  />
+
+                  <div>
+                    <h3>Wear More</h3>
+                    <p>Make the most of what you already own</p>
+                  </div>
+                </div>
+
+                <div className="about-value-card">
+                  <IonIcon
+                    icon={bagHandleOutline}
+                    className="about-value-icon"
+                    aria-hidden="true"
+                  />
+
+                  <div>
+                    <h3>Shop Smarter</h3>
+                    <p>Make thoughtful fashion choices</p>
+                  </div>
+                </div>
+
+                <div className="about-value-card">
+                  <IonIcon
+                    icon={heartOutline}
+                    className="about-value-icon"
+                    aria-hidden="true"
+                  />
+
+                  <div>
+                    <h3>Give Back</h3>
+                    <p>
+                      Share the clothes you no longer wear with others
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <footer className="about-footer">
+                <p>Fashion with a purpose</p>
+                <span>Web and Mobile Technologies · 2026</span>
+              </footer>
+
+            </div>
+
+          ) : activeSection === 'My Donations' ? (
+
+            <div className="account-donations-container">
+
+              {donations.length === 0 ? (
+                <div className="account-empty-state">
+                  <IonIcon
+                    icon={giftOutline}
+                    aria-hidden="true"
+                  />
+
+                  <h2>No donations yet</h2>
+
+                  <p>
+                    Your submitted clothing donations will appear here.
+                    Give your clothes a second life!
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <h2 className="account-list-heading">
+                    Your Donation History
+                  </h2>
+
+                  <p className="account-list-summary">
+                    {donations.length} submitted {donations.length === 1
+                      ? 'donation'
+                      : 'donations'}
+                  </p>
+
+                  {donations.map((item) => (
+                    <article
+                      className="account-donation-card"
+                      key={item.id}
+                    >
+                      {item.image && (
+                        <img
+                          className="account-donation-image"
+                          src={item.image}
+                          alt={item.name}
+                        />
+                      )}
+
+                      <div className="account-donation-details">
+                        <h3>{item.name}</h3>
+
+                        <p>
+                          <strong>Category:</strong> {item.category}
+                        </p>
+
+                        <p>
+                          <strong>Condition:</strong> {item.condition}
+                        </p>
+
+                        {item.description && (
+                          <p>{item.description}</p>
+                        )}
+
+                        <span className="account-donation-status">
+                          Submitted
+                        </span>
+                      </div>
+                    </article>
+                  ))}
+                </>
+              )}
+
+            </div>
+
+          ) : activeSection === 'My Favourite Fits' ? (
+
+  <div className="account-fits-container">
+
+    {favouriteFitsError && (
+      <p className="profile-error" role="alert">
+        {favouriteFitsError}
+      </p>
+    )}
+
+    {favouriteFits.length === 0 ? (
+      <div className="account-empty-state">
+        <IonIcon icon={heartOutline} aria-hidden="true" />
+
+        <h2>No favourite fits yet</h2>
+
+        <p>
+          Create an outfit in your wardrobe and save it
+          to build your collection of favourite looks.
         </p>
-      )}
-    </section>
-
-    <section className="settings-section">
-      <h2>Data & Privacy</h2>
-
-      <div className="settings-card">
-        <IonIcon
-          icon={shieldCheckmarkOutline}
-          className="settings-icon"
-          aria-hidden="true"
-        />
-
-        <div className="settings-text">
-          <h3>Your privacy</h3>
-          <p>
-            Your profile information is stored locally
-            on your device. No account registration
-            is required.
-          </p>
-        </div>
       </div>
-    </section>
+    ) : (
+      <>
+        <h2 className="account-list-heading">
+          Your Favourite Fits
+        </h2>
+
+        <p className="account-list-summary">
+          {favouriteFits.length} saved{' '}
+          {favouriteFits.length === 1 ? 'outfit' : 'outfits'}
+        </p>
+
+        {favouriteFits.map((fit) => {
+          const availableItems = fit.itemIds
+            .map((id) =>
+              wardrobeItems.find((item) => item.id === id)
+            )
+            .filter(Boolean);
+
+          const missingCount =
+            fit.itemIds.length - availableItems.length;
+
+          return (
+            <article
+              className="account-fit-card"
+              key={fit.id}
+            >
+              <div className="account-fit-header">
+                <h3>{fit.name}</h3>
+
+                <button
+                  type="button"
+                  className="account-fit-remove"
+                  onClick={() => removeFavouriteFit(fit.id)}
+                  aria-label={`Remove outfit ${fit.name}`}
+                >
+                  Remove
+                </button>
+              </div>
+
+              <p className="account-fit-count">
+                {availableItems.length} available{' '}
+                {availableItems.length === 1 ? 'item' : 'items'}
+              </p>
+
+              {missingCount > 0 && (
+                <p className="account-fit-warning">
+                  {missingCount}{' '}
+                  {missingCount === 1
+                    ? 'clothing item is'
+                    : 'clothing items are'}{' '}
+                  no longer available in your wardrobe.
+                </p>
+              )}
+
+              <div className="account-fit-items">
+                {availableItems.map((item) => (
+                  <div
+                    className="account-fit-item"
+                    key={item.id}
+                  >
+                    <img
+                      src={item.photo}
+                      alt={item.name}
+                    />
+
+                    <h4>{item.name}</h4>
+
+                    <p>{item.type} · {item.genre}</p>
+                  </div>
+                ))}
+              </div>
+            </article>
+          );
+        })}
+      </>
+    )}
 
   </div>
 
-) : activeSection === 'About WhereDrobe' ? (
-  <div className="about-container">
+) : activeSection === 'My Wishlist' ? (
 
-    <section className="about-brand">
-      <IonIcon
-        icon={shirtOutline}
-        className="about-brand-icon"
-        aria-hidden="true"
-      />
+  <div className="account-wishlist-container">
 
-      <h1>WhereDrobe</h1>
-      <p>Dress smart...Rethink fashion!!</p>
-    </section>
+    {wishlistError && (
+      <p className="profile-error" role="alert">
+        {wishlistError}
+      </p>
+    )}
 
-    <p className="about-description">
-      WhereDrobe helps you rediscover your wardrobe,
-      explore fresh outfit combinations, make thoughtful
-      shopping decisions and give clothes you no longer
-      wear a second life.
-    </p>
-
-    <section className="about-values">
-      <h2>What We Believe In</h2>
-
-      <div className="about-value-card">
-        <IonIcon
-          icon={shirtOutline}
-          className="about-value-icon"
-          aria-hidden="true"
-        />
-
-        <div>
-          <h3>Wear More</h3>
-          <p>Make the most of what you already own</p>
-        </div>
-      </div>
-
-      <div className="about-value-card">
+    {wishlist.length === 0 ? (
+      <div className="account-empty-state">
         <IonIcon
           icon={bagHandleOutline}
-          className="about-value-icon"
           aria-hidden="true"
         />
 
-        <div>
-          <h3>Shop Smarter</h3>
-          <p>Make thoughtful fashion choices</p>
-        </div>
+        <h2>Your wishlist is empty</h2>
+
+        <p>
+          Explore Shop & Donate and save your favourite
+          shopping categories for later.
+        </p>
       </div>
+    ) : (
+      <>
+        <h2 className="account-list-heading">
+          Your Shopping Wishlist
+        </h2>
 
-      <div className="about-value-card">
-        <IonIcon
-          icon={heartOutline}
-          className="about-value-icon"
-          aria-hidden="true"
-        />
+        <p className="account-list-summary">
+          {wishlist.length} saved{' '}
+          {wishlist.length === 1 ? 'category' : 'categories'}
+        </p>
 
-        <div>
-          <h3>Give Back</h3>
-          <p>
-            Share the clothes you no longer wear with others
-          </p>
-        </div>
-      </div>
-    </section>
+        {wishlist.map((item) => (
+          <article
+            className="account-wishlist-card"
+            key={item.id}
+          >
+            <IonIcon
+              icon={bagHandleOutline}
+              className="account-wishlist-icon"
+              aria-hidden="true"
+            />
 
-    <footer className="about-footer">
-      <p>Fashion with a purpose</p>
-      <span>Web and Mobile Technologies · 2026</span>
-    </footer>
+            <div className="account-wishlist-details">
+              <h3>{item.name}</h3>
+
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="account-wishlist-link"
+              >
+                Explore Collection
+              </a>
+            </div>
+
+            <button
+              type="button"
+              className="account-fit-remove"
+              onClick={() => removeWishlistItem(item.id)}
+              aria-label={`Remove ${item.name} from wishlist`}
+            >
+              Remove
+            </button>
+          </article>
+        ))}
+      </>
+    )}
 
   </div>
-) : (
-  <p>This section is under development.</p>
-)}
+
+) : null}
 
         </IonContent>
       </IonModal>
