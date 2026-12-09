@@ -20,7 +20,8 @@ import { useNavigate } from 'react-router-dom';
 import './Home.css';
 import { getProfile } from '../utils/profileStorage';
 import { getSettings } from '../utils/settingsStorage';
-import { getItems, getOutfitIds } from '../utils/wardrobeStorage';
+import { getItems } from '../utils/wardrobeStorage';
+import { getFavouriteFits } from '../utils/favouriteFitsStorage';
 import { getDonations } from '../utils/donationStorage';
 import { useIonViewWillEnter } from '@ionic/react';
 
@@ -39,14 +40,11 @@ const quotes = [
   "Style is imagination, not accumulation."
 ];
 
-// Clothes = items in the wardrobe; saved fits = items currently in the outfit plan;
-// donated = donations submitted on the Shop & Donate page.
+// Retrieve wardrobe, favourite outfit and donation counts.
 const getWardrobeStats = () => {
-  const items = getItems();
-  const itemIds = new Set(items.map((item) => item.id));
   return {
-    clothes: items.length,
-    savedFits: getOutfitIds().filter((id) => itemIds.has(id)).length,
+    clothes: getItems().length,
+    savedFits: getFavouriteFits().length,
     donated: getDonations().length,
   };
 };
@@ -158,7 +156,7 @@ useEffect(() => {
               <div className="stat-card">
                 <IonIcon icon={giftOutline} aria-hidden="true" />
                 <strong>{wardrobeStats.donated}</strong>
-                <span>Donated</span>
+                <span>Donations</span>
               </div>
             </div>
           </section>

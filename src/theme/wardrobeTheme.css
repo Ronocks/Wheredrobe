@@ -94,6 +94,12 @@
 ion-toast.wd-theme {
   --border-radius: 12px;
   --box-shadow: 0 6px 20px rgba(49, 87, 68, 0.18);
+  --color: #ffffff;
+  color: #ffffff;
+}
+
+ion-toast.wd-theme::part(message) {
+  color: #ffffff;
 }
 
 ion-alert.wd-theme {
@@ -125,4 +131,14 @@ ion-alert.wd-theme .alert-button-role-destructive {
 ion-popover.wd-theme {
   --background: #ffffff;
   --box-shadow: 0 6px 20px rgba(49, 87, 68, 0.15);
+}
+/* Improve warning notification contrast */
+
+ion-toast.wd-theme.ion-color-warning {
+  --color: #243c30;
+  color: #243c30;
+}
+
+ion-toast.wd-theme.ion-color-warning::part(message) {
+  color: #243c30;
 }

@@ -19,9 +19,13 @@ import {
   IonSelectOption,
   IonItem,
   useIonToast,
+  IonIcon,
+  useIonViewWillEnter,
 } from '@ionic/react';
 
 import { useState } from 'react';
+import { heartOutline, heart } from 'ionicons/icons';
+import { getWishlist, saveWishlist } from '../utils/wishlistStorage';
 import { getDonations, saveDonations } from '../utils/donationStorage';
 import './ShopDonate.css';
 
@@ -38,6 +42,11 @@ const ShopDonate = () => {
   });
 
   const [donations, setDonations] = useState(getDonations);
+  const [wishlist, setWishlist] = useState(getWishlist);
+
+useIonViewWillEnter(() => {
+  setWishlist(getWishlist());
+});
 
   const categories = [
     {
@@ -85,6 +94,34 @@ const ShopDonate = () => {
   const openShopping = (url) => {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
+  const toggleWishlist = (category) => {
+  const alreadySaved = wishlist.some(
+    (item) => item.id === category.id
+  );
+
+  const updatedWishlist = alreadySaved
+    ? wishlist.filter((item) => item.id !== category.id)
+    : [...wishlist, category];
+
+  if (!saveWishlist(updatedWishlist)) {
+    presentToast({
+      message: 'Unable to update your wishlist.',
+      duration: 2000,
+      color: 'danger',
+    });
+    return;
+  }
+
+  setWishlist(updatedWishlist);
+
+  presentToast({
+    message: alreadySaved
+      ? 'Removed from My Wishlist.'
+      : 'Added to My Wishlist!',
+    duration: 2000,
+    color: 'success',
+  });
+};
 
   const handleChange = (field, value) => {
     setDonation({ ...donation, [field]: value });
@@ -165,16 +202,43 @@ const ShopDonate = () => {
         <main className="shop-container">
           {view === 'shopping' ? (
             <div className="shop-grid">
-              {categories.map((category) => (
-                <button
-                  type="button"
-                  className="shop-category-card"
-                  key={category.id}
-                  onClick={() => openShopping(category.url)}
-                >
-                  <h3>{category.name}</h3>
-                </button>
-              ))}
+              {categories.map((category) => {
+  const isSaved = wishlist.some(
+    (item) => item.id === category.id
+  );
+
+  return (
+    <div
+      className="shop-category-wrapper"
+      key={category.id}
+    >
+      <button
+        type="button"
+        className="shop-category-card"
+        onClick={() => openShopping(category.url)}
+      >
+        <h3>{category.name}</h3>
+      </button>
+
+      <button
+        type="button"
+        className={`wishlist-heart ${isSaved ? 'saved' : ''}`}
+        onClick={() => toggleWishlist(category)}
+        aria-label={
+          isSaved
+            ? `Remove ${category.name} from wishlist`
+            : `Add ${category.name} to wishlist`
+        }
+        aria-pressed={isSaved}
+      >
+        <IonIcon
+          icon={isSaved ? heart : heartOutline}
+          aria-hidden="true"
+        />
+      </button>
+    </div>
+  );
+})}
             </div>
           ) : (
             <>

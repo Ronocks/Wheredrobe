@@ -288,12 +288,14 @@ const AddClothModal = ({ isOpen, onCancel, onSave }) => {
                   id="colour-picker"
                   type="color"
                   value={form.colourHex}
-                  onChange={(e) => {
-                    const hex = e.target.value;
-                    setField('colourHex', hex);
-                    clearTimeout(colourTimer.current);
-                    colourTimer.current = setTimeout(() => lookUpColourName(hex), 400);
-                  }}
+                 onChange={(e) => {
+  const hex = e.target.value;
+  setField('colourHex', hex);
+  setField('colourName', '');
+  setColourError(null);
+  clearTimeout(colourTimer.current);
+  colourTimer.current = setTimeout(() => lookUpColourName(hex), 400);
+}}
                 />
                 {colourLoading && <IonSpinner name="dots" aria-label="Looking up colour name" />}
               </div>
